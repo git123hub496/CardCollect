@@ -81,12 +81,14 @@ function App(){const[session,setSession]=useState<any>(null);const[player,setPla
 }
 
 function CubioAvatar({avatar,size=48}:{avatar:any;size?:number}){
- const color=typeof avatar?.color==='string'?avatar.color:'#38bdf8';
+ const rawColor=typeof avatar?.color==='string'?avatar.color:'#38bdf8';
+ const color=/^#[0-9a-f]{6}$/i.test(rawColor)?rawColor:'#38bdf8';
  const dark=(parseInt(color.slice(1,3),16)*.299+parseInt(color.slice(3,5),16)*.587+parseInt(color.slice(5,7),16)*.114)/255<.24;
  const face=avatar?.customSkinImg;
+ const ink=dark?'#f1f5f9':'#102b40';
  const hats:Record<string,string>={crown:'👑',cap:'🧢',tophat:'🎩',horns:'😈',halo:'😇',headphones:'🎧',ninja:'🥷',catears:'🐱',bunny:'🐰',wizard:'🧙',party:'🥳',viking:'🪓',astronaut:'🧑‍🚀',sprout:'🌱',bow:'🎀'};
- return <div aria-label='Cubio avatar' style={{width:size,height:size,flex:'0 0 auto',position:'relative',borderRadius:Math.max(6,Math.round(size*.25)),background:dark?'#075985':'linear-gradient(180deg,'+color+','+color+' 75%,#1687b5)',boxShadow:'0 3px 7px #0f172a38',overflow:'hidden',border:'1px solid #ffffff55'}}>
- {face?<img src={face} alt='' style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}}/>:<><div style={{position:'absolute',inset:0,background:'linear-gradient(180deg,#ffffff55,transparent 43%)'}}/><svg viewBox='0 0 64 42' style={{position:'absolute',width:'86%',height:'68%',left:'7%',top:'20%'}}><path d='M10 24C10 10.5 23.5 10.5 23.5 24Q16.75 21.8 10 24Z' fill={dark?'#f1f5f9':'#162436'}/><circle cx='14.5' cy='17.2' r='2.6' fill='white'/><path d='M40.5 24C40.5 10.5 54 10.5 54 24Q47.25 21.8 40.5 24Z' fill={dark?'#f1f5f9':'#162436'}/><circle cx='45' cy='17.2' r='2.6' fill='white'/><path d='M25.5 22.5C26 29.5 38 29.5 38.5 22.5' stroke={dark?'#f1f5f9':'#162436'} strokeWidth='3.2' strokeLinecap='round' fill='none'/></svg></>}
+ return <div aria-label='Cubio avatar' style={{width:size,height:size,flex:'0 0 auto',position:'relative',borderRadius:Math.max(7,Math.round(size*.27)),background:dark?'linear-gradient(160deg,#147aa7,#075985 78%,#06466b)':'linear-gradient(160deg,#8be2ff 0%, '+color+' 54%,#1596c7 100%)',boxShadow:'inset 0 2px 3px #ffffffa0,inset 0 -5px 0 #07598555,0 3px 7px #0f172a38',overflow:'hidden',border:'1px solid #ffffff65'}}>
+ {face?<img src={face} alt='' style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}}/>:<><div style={{position:'absolute',inset:0,background:'linear-gradient(180deg,#ffffff55,transparent 42%,#00618a12 76%,#004a702b)'}}/><svg viewBox='0 0 100 76' style={{position:'absolute',width:'88%',height:'72%',left:'6%',top:'14%'}}><ellipse cx='27' cy='34' rx='8.5' ry='12.5' fill={ink}/><ellipse cx='73' cy='34' rx='8.5' ry='12.5' fill={ink}/><circle cx='23.5' cy='27.5' r='4.3' fill='#fff'/><circle cx='69.5' cy='27.5' r='4.3' fill='#fff'/><path d='M39 43C40.5 58 59.5 58 61 43' stroke={ink} strokeWidth='5.2' strokeLinecap='round' fill='none'/></svg></>}
  {avatar?.hat&&avatar.hat!=='none'&&hats[avatar.hat]?<span style={{position:'absolute',top:-size*.03,left:0,width:'100%',textAlign:'center',fontSize:size*.35,textShadow:'0 1px 2px #0008'}}>{hats[avatar.hat]}</span>:null}
  </div>;
 }
