@@ -69,3 +69,34 @@ body,.app-shell{background:#2b1609}
 .tabs button.active{color:#f5b653;border-color:#e39a3c}
 .empty{border-color:#80512e;color:#c6aa8b}
 @media(max-width:700px){.pack-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.foil-pack{height:185px}.foil-art{font-size:50px}.shop-pack-foot{padding:10px}.shop-pack-foot b{font-size:10px}.shop-pack-foot strong{font-size:11px}}
+
+/* Duplicate merge station */
+.merge-page .section-heading{margin-bottom:24px}
+.merge-navigator{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 20px;padding:12px 15px;border:1px solid #754526;border-radius:14px;background:#3a2415;color:#d9b993}
+.merge-navigator>span{font:800 10px 'DM Mono';letter-spacing:1.5px;color:#e9ad58}
+.merge-navigator button,.merge-card-controls button{display:inline-flex;align-items:center;gap:6px}
+.merge-workspace{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:22px;align-items:stretch}
+.merge-stack-area,.merge-recipe{background:linear-gradient(145deg,#4a2b18,#352012);border:1px solid #80512e;border-radius:18px;padding:22px;box-shadow:0 8px 20px #170b0750}
+.merge-stack-count{font:900 11px 'DM Mono';letter-spacing:1.2px;color:#f2bd72}
+.merge-stack-count small{color:#b99a7b;font-size:9px}
+.merge-card-stage{min-height:340px;display:grid;place-items:center;overflow:hidden}
+.merge-card-shadow{position:relative;width:min(250px,75%);height:300px}
+.merge-back-card{position:absolute;inset:0;border:1px solid #e9b76c;border-radius:16px;background:linear-gradient(145deg,#8c4d20,#3e2416);box-shadow:0 8px 18px #170a0666}
+.merge-front-card{position:absolute;inset:0;filter:drop-shadow(0 15px 12px #170a0870)}
+.merge-front-card .animal-card{height:100%;min-height:300px}
+.merge-front-card .animal-art{font-size:82px}
+.merge-card-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.merge-card-controls>b{font:800 11px 'DM Mono';color:#e9b15d;white-space:nowrap}
+.merge-recipe{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.merge-recipe-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#8c4b19;color:#ffd18a;font-size:25px}
+.merge-recipe .eyebrow{margin-top:5px}
+.merge-recipe h3{font-size:23px;margin:0;color:#fff0dc}
+.merge-recipe p{margin:0;color:#c8ad91;font-size:13px;line-height:1.5}
+.merge-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:8px 0}
+.merge-slot{aspect-ratio:1;border:1px dashed #91623d;border-radius:10px;display:grid;place-items:center;color:#a98968;font-size:21px;background:#28170d}
+.merge-slot.filled{border:1px solid #c17b37;background:linear-gradient(145deg,#855021,#4c2b16);box-shadow:inset 0 1px #ffffff25}
+.merge-recipe-meta{display:flex;justify-content:space-between;border-bottom:1px solid #704528;padding:8px 0;color:#c6a989;font-size:12px}
+.merge-recipe-meta b{color:#f5dfc3}
+.merge-recipe .primary{margin-top:auto}
+.merge-hint{color:#e3aa63;text-align:center;font-size:11px}
+@media(max-width:760px){.merge-workspace{grid-template-columns:1fr}.merge-card-stage{min-height:300px}.merge-card-shadow{height:270px}.merge-front-card .animal-card{min-height:270px}.merge-navigator{flex-wrap:wrap}.merge-card-controls button{font-size:10px;padding:8px}}
