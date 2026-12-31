@@ -110,3 +110,30 @@ body,.app-shell{background:#2b1609}
 .single-reveal .reveal-card{width:100%;min-height:330px}
 .reveal-controls{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .reveal-controls button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:150px}
+
+/* Live player discovery and trade request UI */
+.live-trade-panel,.selected-trader-panel{margin:18px 0 24px;padding:20px;border:1px solid #80512e;border-radius:17px;background:linear-gradient(145deg,#4b2b18,#352012);box-shadow:0 8px 20px #170b0740}
+.live-trade-heading,.selected-trader-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.live-trade-heading>div{display:flex;flex-direction:column;gap:6px}
+.live-trade-heading b{font:900 11px 'DM Mono';letter-spacing:1.4px;color:#f2c17b}
+.live-trade-heading small{font-size:12px;color:#c5a789}
+.online-dot,.online-label i,.active-player small i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5bd48a;box-shadow:0 0 9px #5bd48a;vertical-align:middle}
+.active-player-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-top:18px}
+.active-player{display:flex;flex-direction:column;align-items:center;gap:8px;padding:17px 10px;border:1px solid #80512e;border-radius:13px;background:#28170e;color:#f7e5cc;cursor:pointer;transition:.18s}
+.active-player:hover,.active-player.selected{border-color:#f0b45d;background:#563018;transform:translateY(-2px)}
+.player-avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#b66b2d,#603319);font-size:25px;box-shadow:inset 0 1px #ffffff35}
+.player-avatar.large{width:70px;height:70px;font-size:34px;margin:12px auto}
+.active-player>b{font-size:14px}
+.active-player small{font:800 9px 'DM Mono';letter-spacing:.7px;color:#86dba0}
+.active-player small i{width:6px;height:6px;margin-right:5px}
+.view-player{display:flex;align-items:center;gap:5px;margin-top:5px;color:#eeb36c;font:800 9px 'DM Mono';letter-spacing:.8px}
+.view-player svg{transform:rotate(180deg)}
+.no-active-players{padding:25px 10px;text-align:center;color:#c4a789;font-size:13px}
+.selected-trader-panel{border-color:#c17b37}
+.selected-trader-head h3{margin:5px 0;color:#fff0dc;font-size:22px}
+.online-label{font:800 9px 'DM Mono';letter-spacing:1px;color:#8be0a4}
+.selected-trader-panel .trade-compose{margin-top:16px}
+.trade-target-card{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;border:1px solid #754526;border-radius:14px;background:#28170d;text-align:center}
+.trade-target-card h3{margin:0;color:#fff0dc}
+.trade-target-card p{max-width:290px;color:#c8ad91;font-size:12px;line-height:1.55}
+@media(max-width:700px){.live-trade-heading,.selected-trader-head{align-items:flex-start;flex-direction:column}.active-player-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
